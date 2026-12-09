@@ -1,0 +1,24 @@
+open docker desktop and signin to jenkins
+
+cmd : python --version
+      where python == add the location to system variables(edit system variables->environment variables->path->edit->new->paste python path->ok
+
+repo->fork
+
+create a new folder and open in vs code
+
+in terminal:  docker pull -d -p 5000:5000 --restart=always --name local-registry registry:2
+
+chrome: http://localhost:5000/v2/_catalog
+
+jenkins:  new item->pipeline->ok
+          general->pipeline->pipeline script from scm->scn(git)->paste repo->save
+build now
+
+paste the python path in jenkins file path in "" and save
+
+google:  http://localhost:5000/v2/abh-app/tags/list
+
+in cmd:
+docker pull localhost:5000/abh-app:2
+       rmi
