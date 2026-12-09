@@ -1,0 +1,30 @@
+download terraform -> in c folder create a folder called terraform and extract the downloaded terraform into this folder
+
+in edit environment veriables:edit-> path ->add the path
+
+in cmd check:terraform --version
+            where terraform
+
+create a new folder: main.tf copy paste code
+in terminal:
+terraform init
+terraform fmt
+terraform validate
+terraform plan 
+terraform apply  ->enter a code:y
+dosker ps
+(image created )
+
+in terminal:
+terraform plan 
+terraform apply
+terraform validate
+after changing port number so now we are able to open image in two ports
+
+terraform destroy
+docker ps -a
+terraform state list
+terraform show
+will destry the image created in docker
+the state file is empty no resourses present
+
