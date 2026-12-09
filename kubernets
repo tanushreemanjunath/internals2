@@ -1,0 +1,81 @@
+deployment yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+      - name: web-app
+        image: hashicorp/http-echo:0.2.3
+        args:
+        - "-listen=:80"
+        - "-text=Hello from Pod $(POD_NAME)"
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        ports:
+        - containerPort: 80
+
+
+
+service yaml
+ apiVersion: v1
+kind: Service
+metadata:
+  name: web-app-service
+spec:
+  selector:
+    app: web-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
+
+
+once kubernets opens:
+kubectl apply -f deployment.yml
+kubectl get deployments
+kubectl apply -f service.yml
+kubectl get services
+kubectl get pods
+kubectl port-forward service/imagename 8085:80
+kubectl get pods -o wide
+kubectl describe service web-app-service
+kubectl run test-client --image=curlimages/curl --restart=Never -it --rm -- sh
+
+~$ for i in $(seq 1 20);do
+ >echo "Request $i"
+ >curl -s http://web-app-service
+ >echo
+ >done
+this will list all requests
+
+ctrl z
+kubectl get pods
+kubectl turn test-client --image=curlimages/curl --restart=Never -it --rm --sh
+here infinite loop is created to generate infinite request
+
+~$ while true;do
+ >curl -s http://web-app-service
+ >echo
+ >sleep
+ >done
+ctrl z
+
+kubectl get pods
+kubectl delete pod web-app-deployment-name
+deleted from default namepaage
+
+kubectlget pods -w
