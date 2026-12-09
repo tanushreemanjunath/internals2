@@ -50,7 +50,7 @@ kubectl get deployments
 kubectl apply -f service.yml
 kubectl get services
 kubectl get pods
-kubectl port-forward service/imagename 8085:80
+kubectl port-forward service/web-app-service 8085:80
 kubectl get pods -o wide
 kubectl describe service web-app-service
 kubectl run test-client --image=curlimages/curl --restart=Never -it --rm -- sh
